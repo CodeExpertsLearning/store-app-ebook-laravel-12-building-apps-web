@@ -10,9 +10,9 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $posts = Product::paginate(15);
+        $products = Product::paginate(15);
 
-        dd($posts); //in the next chapter we will send it to the view...
+        return view('products.index', compact('products'));
     }
 
     public function create()
