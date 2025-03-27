@@ -3,21 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    public function __construct(private Product $product) {}
+
     public function index()
     {
-        $products = Product::paginate(15);
+        $products = $this->product->paginate(15);
 
         return view('products.index', compact('products'));
     }
 
-    public function create()
+    public function create(Category $category)
     {
-        return view('products.create');
+        $categories = $category->all(['id', 'name']);
+
+        return view('products.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -30,7 +35,9 @@ class ProductController extends Controller
         $data['price']       = $price * 100;
         $data['is_active']      = true;
 
-        $product = Product::create($data);
+        $product = $this->product->create($data);
+
+        $product->categories()->sync($data['categories']);
 
         return redirect()->route('products.edit', ['product' => $product->id]);
     }
@@ -40,13 +47,14 @@ class ProductController extends Controller
         return redirect()->route('products.edit', ['product' => $product]);
     }
 
-    public function edit($product)
+    public function edit($product, Category $category)
     {
-        $product = Product::findOrFail($product);
+        $product = $this->product->findOrFail($product);
+        $categories = $category->all(['id', 'name']);
 
         $product->price = $product->price / 100;
 
-        return view('products.edit', compact('product'));
+        return view('products.edit', compact('product', 'categories'));
     }
 
     public function update($product, Request $request)
@@ -56,15 +64,17 @@ class ProductController extends Controller
         $price = (float) str_replace(['.', ','], ['', '.'], $data['price']);
         $data['price'] = $price * 100;
 
-        $product = Product::findOrFail($product);
+        $product = $this->product->findOrFail($product);
         $product->update($data);
+
+        $product->categories()->sync($data['categories']);
 
         return redirect()->route('products.edit', ['product' => $product->id]);
     }
 
     public function destroy($product)
     {
-        $product = Product::findOrFail($product);
+        $product = $this->product->findOrFail($product);
         $product->delete();
 
         return redirect()->route('products.index');

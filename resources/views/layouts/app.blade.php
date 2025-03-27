@@ -13,10 +13,14 @@
 <body>
     <nav class="w-full mb-10 flex justify-between bg-gray-900 px-4">
         <a href="/" class="text-white py-4">Experts Store 12</a>
-        <ul>
+        <ul class="flex">
             <li class="py-4">
                 <a href="{{ route('products.index') }}"
                     class="text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out duration-300">Products</a>
+            </li>
+            <li class="py-4">
+                <a href="{{ route('categories.index') }}"
+                    class="text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out duration-300">Categories</a>
             </li>
         </ul>
     </nav>

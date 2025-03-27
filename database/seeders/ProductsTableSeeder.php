@@ -23,6 +23,8 @@ class ProductsTableSeeder extends Seeder
         //     'slug'        => 'first-product'
         // ]);
 
-        \App\Models\Product::factory(30)->create();
+        \App\Models\Product::factory(30)
+            ->hasPhotos(5)
+            ->create();
     }
 }

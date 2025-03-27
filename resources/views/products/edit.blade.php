@@ -32,6 +32,19 @@
                 value="{{ $product->slug }}">
         </div>
 
+        <div class="w-full mb-6">
+            <label class="w-full mb-4">Categories</label>
+
+            <div class="px-5 grid grid-cols-3">
+                @foreach ($categories as $category)
+                    <div>
+                        <input type="checkbox" name="categories[]" value="{{ $category->id }}" @checked($product->categories->contains($category))>
+                        {{ $category->name }}
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
         <button class="px-4 py-2 bg-green-700 border border-green-900 rounded text-white font-thin">Update
             Product</button>
     </form>
