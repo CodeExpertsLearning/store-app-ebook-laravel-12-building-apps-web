@@ -22,6 +22,15 @@
                 <a href="{{ route('categories.index') }}"
                     class="text-white px-6 py-4 hover:bg-purple-800 transition ease-in-out duration-300">Categories</a>
             </li>
+            <li class="py-4">
+                <form action="{{ route('logout') }}" method="post" id="logout">@csrf</form>
+                <a href="#"
+                    class="px-6 py-4 bg-red-800 hover:bg-red-950 text-white transition ease-in-out duration-300"
+                    onclick="event.preventDefault(); document.querySelector('form#logout').submit()">Log out</a>
+            </li>
+            <li class="py-4">
+                <span class=" font-thin ml-4 text-white">Hi, {{ str(auth()->user()->name)->explode(' ')[0] }}</span>
+            </li>
         </ul>
     </nav>
     <div id="container" class="max-w-7xl mx-auto p-6">
