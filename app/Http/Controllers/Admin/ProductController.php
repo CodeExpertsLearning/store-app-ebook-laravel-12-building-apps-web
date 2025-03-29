@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -25,15 +26,12 @@ class ProductController extends Controller
         return view('products.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
         $data = $request->all();
 
         $price = (float) str_replace(['.', ','], ['', '.'], $data['price']);
-
-        $data['in_stock']    = 48; //it is hardcoded but we will still add it to the form
         $data['price']       = $price * 100;
-        $data['is_active']      = true;
 
         $product = $this->product->create($data);
 
@@ -57,7 +55,7 @@ class ProductController extends Controller
         return view('products.edit', compact('product', 'categories'));
     }
 
-    public function update($product, Request $request)
+    public function update($product, ProductRequest $request)
     {
         //Updating with mass assignment
         $data = $request->all();

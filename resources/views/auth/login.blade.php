@@ -14,20 +14,26 @@
     <div class="w-full h-full absolute flex justify-center items-center">
 
         <div class="w-[390px] p-5 rounded bg-black shadow shadow-purple-600">
-            <h2 class="w-full text-center mb-4 text-2xl font-extrabold text-white">Experts Store
-            </h2>
-            <form action="{{ route('login') }}" method="post">
+            <h2 class="w-full text-center mb-4 text-2xl font-extrabold text-white">Experts Store</h2>
+            <form action="{{ route('login') }}" method="post" novalidate>
                 @csrf
                 <div class="w-full mb-6">
                     <label for="email" class="text-white mb-2">E-mail</label>
                     <input type="email" name="email" id="email" placeholder="Your e-mail..." required
                         class="w-full p-2 rounded border border-gray-900">
+                    @error('email')
+                        <div class="w-full mt-2 p-2 rounded border border-red-900 bg-red-400 text-red-900">{{$message}}</div>
+                    @enderror
                 </div>
 
                 <div class="w-full mb-6">
                     <label for="password" class="text-white mb-2">Password</label>
                     <input type="password" name="password" id="password" placeholder="Your password..."
                         class="w-full p-2 rounded border border-gray-900">
+
+                    @error('password')
+                        <div class="w-full mt-2 p-2 rounded border border-red-900 bg-red-400 text-red-900">{{$message}}</div>
+                    @enderror
                 </div>
 
                 <div class="w-full mb-6 flex gap-x-4">
