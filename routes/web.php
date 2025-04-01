@@ -14,4 +14,7 @@ Route::prefix('admin')->middleware('auth')->group(function () {
 
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
     Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+
+    Route::resource('products/{product}/photos', \App\Http\Controllers\Admin\ProductPhotoController::class)
+          ->only(['index', 'store', 'destroy']);
 });

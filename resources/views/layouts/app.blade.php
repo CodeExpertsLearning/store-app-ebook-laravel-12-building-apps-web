@@ -34,8 +34,12 @@
         </ul>
     </nav>
     <div id="container" class="max-w-7xl mx-auto p-6">
+        @include('includes.messages')
+
         @yield('content')
     </div>
+
+    @stack('scripts')
 </body>
 
 </html>

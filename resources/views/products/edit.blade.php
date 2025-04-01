@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
+    <div class="w-full mb-10 flex justify-end">
+        <a href="{{route('photos.index', ['product' => $product->id])}}" class="px-4 py-2 rounded bg-purple-600 border border-purple-900 text-white font-bold hover:bg-purple-900 transition duration-300 ease-in-out">Manage Photos</a>
+    </div>
     <form action="{{ route('products.update', ['product' => $product->id]) }}" method="post">
         @csrf
         @method('PUT')
