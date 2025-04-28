@@ -29,9 +29,7 @@ class ProductController extends Controller
     public function store(ProductRequest $request)
     {
         $data = $request->all();
-
-        $price = (float) str_replace(['.', ','], ['', '.'], $data['price']);
-        $data['price']       = $price * 100;
+        $data['price']       = (float) str_replace(['.', ','], ['', '.'], $data['price']);
 
         $product = $this->product->create($data);
 
@@ -50,8 +48,6 @@ class ProductController extends Controller
         $product = $this->product->findOrFail($product);
         $categories = $category->all(['id', 'name']);
 
-        $product->price = $product->price / 100;
-
         return view('products.edit', compact('product', 'categories'));
     }
 
@@ -59,8 +55,7 @@ class ProductController extends Controller
     {
         //Updating with mass assignment
         $data = $request->all();
-        $price = (float) str_replace(['.', ','], ['', '.'], $data['price']);
-        $data['price'] = $price * 100;
+        $data['price'] = (float) str_replace(['.', ','], ['', '.'], $data['price']);
 
         $product = $this->product->findOrFail($product);
         $product->update($data);

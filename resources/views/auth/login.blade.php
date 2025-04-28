@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Login - Admin Panel</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="bg-fixed bg-gradient-to-b from-10% to-80% from-purple-800 to-black">
@@ -20,7 +20,7 @@
                 <div class="w-full mb-6">
                     <label for="email" class="text-white mb-2">E-mail</label>
                     <input type="email" name="email" id="email" placeholder="Your e-mail..." required
-                        class="w-full p-2 rounded border border-gray-900">
+                        class="w-full p-2 rounded border border-gray-900 text-white">
                     @error('email')
                         <div class="w-full mt-2 p-2 rounded border border-red-900 bg-red-400 text-red-900">{{$message}}</div>
                     @enderror
@@ -29,7 +29,7 @@
                 <div class="w-full mb-6">
                     <label for="password" class="text-white mb-2">Password</label>
                     <input type="password" name="password" id="password" placeholder="Your password..."
-                        class="w-full p-2 rounded border border-gray-900">
+                        class="w-full p-2 rounded border border-gray-900 text-white">
 
                     @error('password')
                         <div class="w-full mt-2 p-2 rounded border border-red-900 bg-red-400 text-red-900">{{$message}}</div>
@@ -42,7 +42,7 @@
                 </div>
 
                 <button
-                    class="py-2 px-4 text-thin text-xl rounded border border-purple-900 bg-black text-purple-900 hover:bg-purple-900 hover:text-white transition ease-in-out duration-300">Log in</button>
+                    class="py-2 px-4 text-thin text-xl cursor-pointer rounded border border-purple-900 bg-black text-purple-900 hover:bg-purple-900 hover:text-white transition ease-in-out duration-300">Log in</button>
             </form>
 
         </div>

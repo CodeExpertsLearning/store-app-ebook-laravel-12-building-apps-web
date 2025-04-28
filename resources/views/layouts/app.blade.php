@@ -7,12 +7,12 @@
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Store - Code Experts</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
     <nav class="w-full mb-10 flex justify-between bg-gray-900 px-4">
-        <a href="/" class="text-white py-4">Experts Store 12</a>
+        <a href="/admin/products" class="text-white py-4">Experts Store 12</a>
         <ul class="flex">
             <li class="py-4">
                 <a href="{{ route('products.index') }}"
