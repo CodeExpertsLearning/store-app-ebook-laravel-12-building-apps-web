@@ -45,6 +45,7 @@
                     class="py-2 px-4 text-thin text-xl cursor-pointer rounded border border-purple-900 bg-black text-purple-900 hover:bg-purple-900 hover:text-white transition ease-in-out duration-300">Log in</button>
             </form>
 
+            <a href="{{route('register.index')}}" class="block mt-4 text-white hover:underline hover:font-bold">Don't have an account? Click here!</a>
         </div>
     </div>
 </body>

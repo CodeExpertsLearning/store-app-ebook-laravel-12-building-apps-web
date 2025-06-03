@@ -12,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        app()->bind(\App\Services\Payments\PaymentInterface::class, \App\Services\Payments\PayHappyService::class);
     }
 
     /**
@@ -28,5 +28,6 @@ class AppServiceProvider extends ServiceProvider
         Blade::directive('endcartcount', function(string $expression) {
             return '<?php endif; ?>';
         });
+
     }
 }

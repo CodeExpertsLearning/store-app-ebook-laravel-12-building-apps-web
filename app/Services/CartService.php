@@ -6,7 +6,7 @@ use Illuminate\Session\SessionManager;
 
 class CartService
 {
-    private const SESSION_KEY = 'cart';
+    public const SESSION_KEY = 'cart';
 
     public function __construct(private SessionManager $session)
     {

@@ -27,6 +27,7 @@ class CartController extends Controller
         $product = $product->whereSlug($item['product'])->firstOrFail();
 
         $this->cartService->add([
+            'id'       => $product->id,
             'quantity' => $item['quantity'],
             'slug'     => $product->slug,
             'name'     => $product->name,
