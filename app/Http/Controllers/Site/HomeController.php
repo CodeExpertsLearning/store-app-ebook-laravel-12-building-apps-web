@@ -10,6 +10,13 @@ class HomeController extends Controller
 {
     public function index(Product $product)
     {
+        /**
+         * Testing policy and gate define
+         *  auth()->loginUsingId(13);
+         *  dump(\Illuminate\Support\Facades\Gate::allows('example'));
+         *  dd(\Illuminate\Support\Facades\Gate::allows('update', Product::find(2)));
+         */
+
         $products = $product->whereIsActive(true)->orderBy('id', 'DESC')->take(10)->get();
 
         return view('site.home', compact('products'));

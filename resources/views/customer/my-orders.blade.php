@@ -12,6 +12,10 @@
                         Order: {{$order->code}}
                     </h2>
 
+                    <p>
+                        <strong class="text-purple-900">Status: <span class="text-{{$order->status->color()}}-800">{{$order->status->status()}}</span></strong>
+                    </p>
+
                     <p class="font-thin p-2 text-xl text-purple-900">
                         Products: <br>
                         <ul class="p-8">
@@ -24,6 +28,16 @@
                     <p class="font-thin p-2 text-xl text-purple-900">
                         Order Total: R$ {{number_format($order->totalOrder(), 2, ',', '.')}}
                     </p>
+
+                    @if($order->status->name !== 'CUSTOMER_CANCELLED')
+                    <p class="flex justify-start items-start">
+                        <form action="{{route('customers.my-orders.cancel', $order)}}" method="POST">
+                            @method('PUT')
+                            @csrf
+                            <button class="px-4 py-2 rounded border border-red-900 bg-red-500 text-white">CANCEL</button>
+                        </form>
+                    </p>
+                    @endif
                 </div>
             @empty
             @endforelse

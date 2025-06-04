@@ -54,6 +54,8 @@ class CheckoutController extends Controller
 
         $order->update(['gateway_code' => $gatewayCode]);
 
+        event(new \App\Events\UserOrderedProductsEvent($order));
+
         session()->forget(CartService::SESSION_KEY);
 
         return redirect()->route('site.checkout.thanks', $order);

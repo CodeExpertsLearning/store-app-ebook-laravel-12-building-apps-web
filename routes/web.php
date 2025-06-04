@@ -25,7 +25,7 @@ Route::prefix('checkout')->name('site.checkout.')->middleware('auth')->group(fun
     Route::get('/thanks/{order}',  [\App\Http\Controllers\Site\CheckoutController::class, 'thanks'])->name('thanks');
 });
 
-Route::prefix('admin')->middleware('auth')->group(function () {
+Route::prefix('admin')->middleware('auth', 'can:can_access_manager')->group(function () {
 
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
     Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
@@ -36,4 +36,8 @@ Route::prefix('admin')->middleware('auth')->group(function () {
 
 Route::middleware('auth')->prefix('customers')->name('customers.')->group(function(){
     Route::get('my-orders', [\App\Http\Controllers\Customer\MyOrdersController::class, 'index'])->name('my-orders');
+
+    Route::put('my-orders/cancel/{order}', [\App\Http\Controllers\Customer\MyOrdersController::class, 'cancelOrder'])
+    ->can('update', 'order')
+    ->name('my-orders.cancel');
 });
